@@ -1,0 +1,18 @@
+### What is CTAP? ###
+The main aim of the *Computational Testing Automated Preprocessing (CTAP)* toolbox is to regularise EEG preprocessing, to minimise human subjectivity and error and facilitate easy batch processing for experts and novices alike. The main aim breaks down into two separate but complementary aims:
+
+1. batch processing using EEGLAB functions and
+2. testing and comparison of automated methodologies.
+
+The CTAP toolbox provides two main functionalities to achieve these aims:
+
+1. the **core** supports scripted specification of an EEGLAB analysis pipeline and tools for running the pipe, making the workflow transparent and easy to control. Automated output of ‘quality control’ logs and imagery helps to keep track of what's going on.
+2. the **testing module** uses synthetic data to generate ground truth controlled tests of preprocessing methods, with capability to generate new synthetic data matching the parameters of the lab’s own data. This allows experimenters to select the best methods for their purpose, or developers to flexibly test and benchmark their novel methods.
+
+### Installation ###
+Clone the GiTHub repository to your machine using
+
+    git clone https://github.com/bwrc/ctap.git <destination dir>
+
+
+### Getting started ###
