@@ -10,9 +10,13 @@ The CTAP toolbox provides two main functionalities to achieve these aims:
 2. the **testing module** uses synthetic data to generate ground truth controlled tests of preprocessing methods, with capability to generate new synthetic data matching the parameters of the lab’s own data. This allows experimenters to select the best methods for their purpose, or developers to flexibly test and benchmark their novel methods.
 
 ### Installation ###
-Clone the GiTHub repository to your machine using
+Clone the GitHub repository to your machine using
 
     git clone https://github.com/bwrc/ctap.git <destination dir>
 
+Add the whole directory to your Matlab path. You also need to have EEGLAB added to your Matlab path.
 
 ### Getting started ###
+A minimalistic working example can be found in `~/ctap/templates/minimalistic_example/`. Copy the `cfg_minimal.m` and `pipebatch_minimal.m` files and use them as a starting point for your own pipe.
+
+More examples are available under `~/ctap/templates/`.
