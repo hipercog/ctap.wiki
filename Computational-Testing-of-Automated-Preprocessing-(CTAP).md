@@ -17,6 +17,8 @@ Clone the GitHub repository to your machine using
 Add the whole directory to your Matlab path. You also need to have EEGLAB added to your Matlab path.
 
 ### Getting started ###
-A minimalistic working example can be found in `~/ctap/templates/minimalistic_example/`. Copy the `cfg_minimal.m` and `pipebatch_minimal.m` files and use them as a starting point for your own pipe.
+A minimalistic working example can be found in `~/ctap/templates/minimalistic_example/`.
+
+Copy the `cfg_minimal.m` and `pipebatch_minimal.m` files and use them as a starting point for your own pipe.
 
 More examples are available under `~/ctap/templates/`.
