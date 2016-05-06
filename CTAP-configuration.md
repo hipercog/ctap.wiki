@@ -250,4 +250,4 @@ What: Bad segments found by < method >
 
 
 # Related functions
-See functions add\_CTAP() and is\_valid\_CTAP().
+See functions add\_CTAP(), is\_valid\_CTAP() and cfg\_ctap\_functions().
