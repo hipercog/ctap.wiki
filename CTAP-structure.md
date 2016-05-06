@@ -46,3 +46,11 @@ FP.detect_bad_segments = struct('amplitudeTh', [-100, 100]); %in muV
 ```
 
 The file contains a function that takes in a path (`dataRoot`) and an identification string (`branchID`) and outputs general configurations (`Cfg`) as well as analysis function parameters (`FP`). The input `dataRoot` specifies a path where the all output of CTAP should be stored. The `branchID` string is used to separate analysis branches from each other. The `Cfg.` fields specified above are obligatory and should always be specified for CTAP to work. The function parameter struct `FP` contains function names as fields and parameter specifications below each function name.  Matching FP field names to CTAP functions are made using the function name i.e. each field `FP.<function name>` should have a counterpart `CTAP\_<function name>()` in the pipe specified. Tunable parameters are the variable input arguments of the `CTAP\_*()` function (see documentation in the functions themselves).
+
+## Data specification
+...
+
+## Configuration Validation
+The configuration struct and the parameter struct are checked, finalised and integrated by `cfg\_ctap\_functions()`. 
+
+This function adds and makes various required sub-directories, such as defined in the next section. It checks that required fields are present, e.g. the reference channel location, and the stepSets sub-fields. It adds the specified parameters to the `Cfg.ctap` field, creating fields for every stepSet function, including empty fields if no parameter was set. It checks the validity of parameter assignments, including where a function was called multiple times, ensuring that enough parameter 'rows' exist for the number of function calls. 
