@@ -1,1 +1,6 @@
 # Examples of how to use CTAP
+
+
+The core function for pipe processing is designed to use functions named `CTAP_*()`, as these are defined to have a fixed interface. They take two arguments: data (`EEG`) and configuration struct (`Cfg`); and they return the same after any operations.
+
+For 'expert' use, ctapeeg functions can also be used, but they don't use same interface so don't give back the `Cfg`. In fact, any function can be used, if it accepts the interface: `[i_EEG, i_Cfg_tmp] = stepSets(i). funH{k}(i_EEG, fun_varargs{:});`
