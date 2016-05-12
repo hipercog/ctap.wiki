@@ -1,5 +1,8 @@
 # Computational Testing for Automated Preprocessing (CTAP)
 
+WIKI is in progress. Some other docs:
+[Google docs](https://docs.google.com/document/d/1lZttt2GTjtZ2jcELtAgaIfKxhJ3pdmr28Ujezt0LIDg/edit#)
+
 ## What is CTAP? ##
 The main aim of the *Computational Testing for Automated Preprocessing (CTAP)* toolbox is to regularise and streamline EEG preprocessing, to minimise human subjectivity and error and facilitate easy batch processing for experts and novices alike. The main aim breaks down into two separate but complementary aims:
 
