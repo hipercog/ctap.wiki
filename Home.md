@@ -1,6 +1,7 @@
 # Computational Testing for Automated Preprocessing (CTAP)
 
-WIKI is in progress. Some other docs:
+### WIKI is in progress - delete me when done. 
+Some other docs:
 [Google docs](https://docs.google.com/document/d/1lZttt2GTjtZ2jcELtAgaIfKxhJ3pdmr28Ujezt0LIDg/edit#)
 
 ## What is CTAP? ##
