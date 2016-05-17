@@ -1,6 +1,10 @@
 # Computational Testing for Automated Preprocessing (CTAP)
 
-### WIKI is in progress - delete me when done. 
+## Table of contents
+[CTAP configuration](https://github.com/bwrc/ctap_dev/wiki/CTAP-configuration)
+[Synthetic data generation](https://github.com/bwrc/ctap_dev/wiki/syndata-generation)
+
+### WIKI is in progress - delete me when done.
 Some other docs:
 [Google docs](https://docs.google.com/document/d/1lZttt2GTjtZ2jcELtAgaIfKxhJ3pdmr28Ujezt0LIDg/edit#)
 
