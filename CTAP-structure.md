@@ -22,7 +22,7 @@ stepSet(i).srcID = '';
 It can be seen that the pipeline is specified as a struct array where each element corresponds to one step set. Each such element contains analysis steps as a cell array of function handles in field `.funH`. Field `.id` is used as a unique identifier for each step set e.g. when storing the intermediate results on disk. Field `.srcID` defines which step set is used as the source data for the step set at hand. Passing an empty string calls the default behaviour, which is to use the preceding step set in the struct array. This feature can be used to temporarily bypass the predefined step set order e.g. for debugging purposes.
 
 
-## Configuration parameters
+## Configuration parameter specification
 The specified pipe must also be given a parameter configuration, for the whole pipe, and for each analysis function. Default parameters are provided for most cases, but it is optimal to fine tune the behaviour by selecting own parameters. Parameters are passed to functions from a struct. It is usually practical to store the struct in a separate m-file.
 A typical minimal contents of this file might be:
 
