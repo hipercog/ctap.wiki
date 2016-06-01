@@ -52,7 +52,7 @@ What: All bad channels found and NOT YET rejected
 
 | **Fieldname** | **type** | **allowed / default values** | **description** |
 | --- | --- | --- | --- |
-| .chans | cell of strings | NA | Bad channel name strings (from chanlocs labels) |
+| .src | cell tuple | NA | 2x1 cell holding: name of method, index of call to that method. Used to retrieve bad channel data from EEG.CTAP.badchans.< method > |
 | .prc | NA | NA | Bad channel percentage |
 
 
@@ -70,7 +70,7 @@ What: All bad epochs found and NOT YET rejected
 
 | **Fieldname** | **type** | **allowed / default values** | **description** |
 | --- | --- | --- | --- |
-| .inds | integer vector | NA | Epoch indices |
+| .src | cell tuple | NA | 2x1 cell holding: name of method, index of call to that method. Used to retrieve bad epoch data from EEG.CTAP.badepochs.< method > |
 | .prc | double | NA | Bad epoch percentage |
 
 
@@ -88,7 +88,7 @@ What: All bad ICA components found and NOT YET rejected
 
 | **Fieldname** | **type** | **allowed / default values** | **description** |
 | --- | --- | --- | --- |
-| .inds | integer vector | NA | ICA component indices |
+| .src | cell tuple | NA | 2x1 cell holding: name of method, index of call to that method. Used to retrieve bad component data from EEG.CTAP.badcomps.< method > |
 | .prc | double | NA | Bad component percentage |
 
 
@@ -106,7 +106,7 @@ What: All bad segments found and NOT YET rejected. A union of what all applied m
 
 | **Fieldname** | **type** | **allowed / default values** | **description** |
 | --- | --- | --- | --- |
-| .idstr | string | NA | String corresponding to bad segment event marker id |
+| .src | cell tuple | NA | 2x1 cell holding: name of method, 1. Used to retrieve bad segment data from EEG.CTAP.badsegev.< method > |
 | .prc | double | NA | Bad segment percentage |
 
 
