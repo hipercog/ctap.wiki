@@ -6,6 +6,6 @@ The core function for pipe processing is designed to use functions named `CTAP_*
 For _expert users_, ctapeeg functions can also be called from the pipe, but they don't use same interface so don't give back the `Cfg`. In fact, any function can be used, if it accepts the interface: `[i_EEG, i_Cfg_tmp] = stepSets(i). funH{k}(i_EEG, fun_varargs{:});`
 
 
-# Structure of the CTAP framework
+## Structure of the CTAP framework
 The figure below shows an informal conceptual map of the CTAP framework structure and usage.
 ![Concepts of CTAP](/images/CTAP_architecture_coggle.png)
