@@ -1,4 +1,4 @@
-# Structure of the CTAP framework
+# CTAP specification details
 
 ## CTAP pipeline specification
 The CTAP pipeline specification specifies which _analysis steps_ are performed in which order. An example of an analysis step is e.g. filtering or bad channel detection. Analysis steps can further be grouped into sets of steps referred to as _step sets_. An intermediate save is done after each step set, providing a possibility run the whole pipe in smaller chunks. 
@@ -56,3 +56,6 @@ The configuration struct and the parameter struct are checked, finalised and int
 This function adds and makes various required sub-directories, such as defined in the next section. It checks that required fields are present, e.g. the reference channel location, and the stepSets sub-fields. It adds the specified parameters to the `Cfg.ctap` field, creating fields for every stepSet function, including empty fields if no parameter was set. It checks the validity of parameter assignments, including where a function was called multiple times, ensuring that enough parameter 'rows' exist for the number of function calls.
 
 `CTAP\_pipeline\_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
+
+# Structure of the CTAP framework
+![Concepts of CTAP](https://coggle.it/diagram/Vm6hk2cWk3oeasjI)
