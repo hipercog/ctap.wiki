@@ -19,7 +19,7 @@ stepSet(i).srcID = '';
 
 It can be seen that the pipeline is specified as a struct array where each element corresponds to one step set. Each such element contains analysis steps as a cell array of function handles in field `.funH`. Field `.id` is used as a unique identifier for each step set e.g. when storing the intermediate results on disk. Field `.srcID` defines which step set is used as the source data for the step set at hand. Passing an empty string calls the default behaviour, which is to use the preceding step set in the struct array. This feature can be used to temporarily bypass the predefined step set order e.g. for debugging purposes.
 
-## Expert
+#### Expert
 Each step set saves the processed EEG by default. However for _expert users_, field `.save` can be set to false, e.g. to isolate some processing steps which do not change the underlying data but only calculate something. In subsequent steps, the pipeline looper will then try to load data from the most recent step set for which `.save` is true. Therefore `.save` must be true for some step before the pipe can make any progress in preprocessing. Thus it is not recommended to use this functionality unless strongly warranted.
 
 # Configuration parameter specification
@@ -47,7 +47,7 @@ FP.detect_bad_segments = struct('amplitudeTh', [-100, 100]); %in muV
 
 The file contains a function that takes in a path (`dataRoot`) and an identification string (`branchID`) and outputs general configurations (`Cfg`) as well as analysis function parameters (`FP`). The input `dataRoot` specifies a path where the all output of CTAP should be stored. The `branchID` string is used to separate analysis branches from each other. The `Cfg.` fields specified above are obligatory and should always be specified for CTAP to work. The function parameter struct `FP` contains function names as fields and parameter specifications below each function name.  Matching FP field names to CTAP functions are made using the function name i.e. each field `FP.<function name>` should have a counterpart `CTAP\_<function name>()` in the pipe specified. Tunable parameters are the variable input arguments of the `CTAP\_*()` function (see documentation in the functions themselves).
 
-## Expert
+#### Expert
 For _expert users_, _n_ multiple parameters can be specified for a single function, which is then called _n_ times in the pipe. For example, `CTAP_detect_bad_comps()` might be required twice, once for blink detection and once for abnormal spectrum of the component. Passing a cell array creates the required multi-row struct, thus the relevant parameter specification is:
 ```
 % Detect bad ICA components
