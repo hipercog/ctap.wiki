@@ -71,7 +71,7 @@ Converts a whole result file with data structures into array form. Note that sub
 Convert result variable structures into array form. Own m-file for each result variable type.
 
 
-A more detailed function documentation for all CTAP functions can be found in the functions themselves (m-files) and in TODO.
+A more detailed function documentation for all CTAP functions can be found in the functions themselves (m-files).
 
 
 
