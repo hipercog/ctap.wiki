@@ -21,6 +21,7 @@ stepSet(i).srcID = '';
 
 It can be seen that the pipeline is specified as a struct array where each element corresponds to one step set. Each such element contains analysis steps as a cell array of function handles in field `.funH`. Field `.id` is used as a unique identifier for each step set e.g. when storing the intermediate results on disk. Field `.srcID` defines which step set is used as the source data for the step set at hand. Passing an empty string calls the default behaviour, which is to use the preceding step set in the struct array. This feature can be used to temporarily bypass the predefined step set order e.g. for debugging purposes.
 
+Each step set saves the processed EEG by default. However for _expert users_, field `.save` can be set to false, e.g. to isolate some processing steps which do not change the underlying data but only calculate something. In subsequent steps, the pipeline looper will then try to load data from the most recent step set for which `.save` is true. Therefore `.save` must be true for some step before the pipe can make any progress in preprocessing. Thus it is not recommended to use this functionality unless strongly warranted.
 
 ## Configuration parameter specification
 The specified pipe must also be given a parameter configuration, for the whole pipe, and for each analysis function. Default parameters are provided for most cases, but it is optimal to fine tune the behaviour by selecting own parameters. Parameters are passed to functions from a struct. It is usually practical to store the struct in a separate m-file.
@@ -58,4 +59,4 @@ This function adds and makes various required sub-directories, such as defined i
 `CTAP\_pipeline\_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
 
 # Structure of the CTAP framework
-![Concepts of CTAP](https://coggle.it/diagram/Vm6hk2cWk3oeasjI)
+![Concepts of CTAP](/ctap_dev/docs/CTAP_architecture_coggle.png)
