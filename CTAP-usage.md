@@ -1,5 +1,12 @@
-# Examples of how to use CTAP
+# PeerJ Publication
 
+Extensive documentation is available in the open access peer reviewed publication for CTAP:
+> Cowley, B., Korpela, J., Torniainen, J., (forthcoming), Computational Testing for Automated Preprocessing: a Matlab toolbox for better electroencephalography data processing.
+
+This paper contains a schematic of pipeline specification (Fig.2); numerous examples of advanced ways to use the pipe (Tab.1); and a description of key steps from the motivating example included in the repo.
+
+
+# Examples of how to use CTAP
 
 The core function for pipe processing is designed to use functions named `CTAP_*()`, as these are defined to have a fixed interface. They take two arguments: data (`EEG`) and configuration struct (`Cfg`); and they return the same after any operations.
 
