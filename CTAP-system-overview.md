@@ -59,4 +59,5 @@ This function adds and makes various required sub-directories, such as defined i
 `CTAP\_pipeline\_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
 
 # Structure of the CTAP framework
-![Concepts of CTAP](/ctap_dev/docs/CTAP_architecture_coggle.png)
+![Concepts of CTAP](/docs/CTAP_architecture_coggle.png)
+[[/docs/CTAP_architecture_coggle.png|Concepts o' CTAP]]
