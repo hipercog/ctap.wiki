@@ -85,4 +85,5 @@ If only a single parameter row is specified but there are multiple calls to the 
 `CTAP_pipeline_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
 
 # Structure of the CTAP framework
+The figure below shows a conceptual map of the CTAP framework structure and functions.
 ![Concepts of CTAP](/images/CTAP_architecture_coggle.png)
