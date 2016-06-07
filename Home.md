@@ -38,7 +38,9 @@ The easiest way to use CTAP is by using the two template files provided: cfg\_ge
 
 **Configuration struct Cfg**: A Matlab struct that contains all configurations that alter the behavior of CTAP, e.g. parameters to be passed to functions, path names to use for output, etc.
 
-## Philosophy
+## Preliminary Design Philosophy
+CTAP developed from the following considerations of how to manage EEG projects in order to maximize payoff for the development work involved.
+
 ### Components of a typical analysis system
 
 * raw data
