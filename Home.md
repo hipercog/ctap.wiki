@@ -1,8 +1,6 @@
 # Computational Testing for Automated Preprocessing (CTAP)
 
-### WIKI is in progress - delete me when done.
-Some other docs:
-[Google docs](https://docs.google.com/document/d/1lZttt2GTjtZ2jcELtAgaIfKxhJ3pdmr28Ujezt0LIDg/edit#)
+### _WIKI is in progress - delete me when done._
 
 ## What is CTAP? ##
 The main aim of the *Computational Testing for Automated Preprocessing (CTAP)* toolbox is to regularise and streamline EEG preprocessing, to minimise human subjectivity and error and facilitate easy batch processing for experts and novices alike. The main aim breaks down into two separate but complementary aims:
@@ -39,3 +37,91 @@ The easiest way to use CTAP is by using the two template files provided: cfg\_ge
 **measurement configuration or MC**: measurement configuration file contains a list of all test subjects, measurements and other relevant information needed to find the data files and to analyze them properly. This file can be automatically generated based on a directory with EEG data files or it can be custom made by the experienced user.
 
 **Configuration struct Cfg**: A Matlab struct that contains all configurations that alter the behavior of CTAP, e.g. parameters to be passed to functions, path names to use for output, etc.
+
+## Philosophy
+### Components of a typical analysis system
+
+* raw data
+
+* processed (intermediate) data
+
+* extracted features
+
+* generic analysis code (preprocessing, feature extraction, statistical analysis)
+
+* project specific scripts & setup files
+
+These components should be kept apart (different folders / repositories) in order to allow:
+
+1. easy removal of intermediate analysis steps to free up disk space
+
+2. easy copying/synching of a partial project for e.g. working at home
+
+3. code developed in project A to directly benefit project B
+
+### Example workflow for high-density EEG
+
+1. structured data storage during collection
+
+2. data import into EEG struct: signal selection, event import
+
+3. detection of bad channels
+
+4. detection of bad signal segments/epochs
+
+5. ICA
+
+6. artefact removal using ICs
+
+7. feature extraction
+
+8. feature export/storage
+
+9. statistical analysis
+
+### Design principles
+
+* modular design: analysis steps should be implemented as standalone functions (no pop-ups or GUI elements), they should be applicable in any (reasonable) order
+
+* ease of scripting: unified scripting interface for the analysis functions (e.g. input: EEG struct + varargin, output: EEG struct + values of varargin used + other important parameters)
+
+* no GUI (at least for now)
+
+### Main challenges
+
+* three forms of data: continuous, discontinuous, epoched. (Discontinuous data emerges as segments of data are discarded. Epoched data is formed when chopping the data into pieces for e.g. ERP or feature extraction.) Proposed solution: state data type requirement in the documentation of each analysis function and check data adequacy within code as well
+
+* some analysis steps will take hours to compute (e.g. ICA for a 128 chan dataset of 30 min duration). Proposed solution: intermediate saving of results to minimize unnecessary re-computation. How to make these saves automated, flexible and not too disk-consuming?
+
+* configuration depends on project, task/protocol, subject and feature to be extracted: how to create necessary configurations without excessive manual work? Proposed solution: Define a base template for the configuration of the project. Create task/protocol and feature specific configuration files by updating the base template. Subject specific updates loaded from a main information file/database. Some tools needed to make the comparison of configurations easy. Analysis functions should define the defaults and report the actual values used as output.
+
+* the components of the pipeline will be changing constantly
+
+* branching the analysis: how to avoid mixing datasets computed using different configurations?
+
+### One possible pipeline design could be:
+
+Analysis steps will be collected to sets/"chunks" of one or more individual steps. Each step set has a name (id string). The scripting system is configured by declaring:
+
+* steps belonging to each "step set" (including order) and name of the step set
+
+* order of the "step sets" in the whole workflow
+
+* raw data location
+
+* any non-default varargins for the analysis functions
+
+Each step set produces an intermediate processed EEG dataset. An example: one step set might be called "prepro" and it could contain {bad_channel_rejection, bad_segment_rejection}.
+
+The user specifies which measurements to process (giving a list of casenames) and which step sets to run. The system then looks from the configuration where to look for the source data.
+
+Why like this:
+
+* saving intermediate data after every analysis step is often unnecessary and replicates the data too much (at least for high density EEG)
+
+* running the whole analysis once is impractical: takes very long, does not allow efficient debugging of problematic measurements
+
+* setting the analysis workflow by manipulating input and output file locations separately for each step can be very frustrating (depending on the implementation)
+
+* the analysis workflow usually changes constantly as new things come up so reconfiguring should be easy
+
