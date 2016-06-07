@@ -91,3 +91,9 @@ If only a single parameter row is specified but there are multiple calls to the 
 
 Every function in the pipe creates a record of its execution and parameters in the struct `EEG.CTAP.history`. Only functions following the template for `CTAP_*()` will do this independently. Those provided at the time of writing will collate the _exact_ set of parameters used in the function call, including defaults which are only known at the `ctapeeg_*()` level.
 If a function is called from the pipe without creating a history entry, `CTAP_pipeline_looper()` creates the entry itself, using the stepset id, function name, and extracted parameter arguments. This is a non-preferred way to create history entries because extracted parameter arguments miss any default parameters that might be specified lower in the stack.
+
+If the step set fails, the entire file will fail at that point, and the pipe will load the next file and proceed. The failed file, as it stands at the failed step set, can be saved to disk if the `CTAP_pipeline_looper()` parameter `trackfail` is set to true. Such files are automatically deleted if the pipe is run successfully at a later time.
+
+A directory is always created for each step set, even if no data is saved therein.
+
+When the pipe finishes, all bad data rejections are collated in a single log file. 
