@@ -2,7 +2,7 @@
 
 # Basics
 * [Introduction and installation](https://github.com/bwrc/ctap_dev/wiki)
-* [System overview](https://github.com/bwrc/ctap_dev/wiki/CTAP-structure)
+* [System overview](https://github.com/bwrc/ctap_dev/wiki/CTAP-system-overview)
 * [Usage examples](https://github.com/bwrc/ctap_dev/wiki/CTAP-usage)
 * [Synthetic data generation](https://github.com/bwrc/ctap_dev/wiki/syndata-generation)
 
