@@ -75,8 +75,11 @@ The former approach allows careful and extensive specification of the meta-data 
 # Configuration Validation
 The configuration struct and the parameter struct are checked, finalised and integrated by `cfg_ctap_functions()`. 
 
-This function adds and makes various required sub-directories, such as defined in the next section. It checks that required fields are present, e.g. the reference channel location, and the stepSets sub-fields. It adds the specified parameters to the `Cfg.ctap` field, creating fields for every stepSet function, including empty fields if no parameter was set. It checks the validity of parameter assignments, including where a function was called multiple times, ensuring that enough parameter 'rows' exist for the number of function calls.
+This function adds and makes various required sub-directories. 
 
+`cfg_ctap_functions()` checks that required fields are present, e.g. the reference channel location, and the stepSets sub-fields, e.g. `.id`, `.srcID`. It will discard the step set with `.id = 'test'`, if it is present but not requested. Thus the user can have a handy 'test' step set in his pipe without commenting and uncommenting it every time. 
+
+`cfg_ctap_functions()` adds the specified parameters to the `Cfg.ctap` field, creating fields for every stepSet function, including empty fields if no parameter was set. It checks the validity of parameter assignments, including where a function was called multiple times, ensuring that enough parameter 'rows' exist for the number of function calls.
 If only a single parameter row is specified but there are multiple calls to the function, then the same parameter is applied everywhere. A problem will only arise when there are _n_ multiple parameters, but there are not  _n_ calls to the function. In that case, no default assignment can be assumed and the pipe will not execute. 
 
 
