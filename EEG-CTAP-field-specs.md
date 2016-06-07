@@ -106,7 +106,7 @@ What: All bad segments found and NOT YET rejected. A union of what all applied m
 
 | **Fieldname** | **type** | **allowed / default values** | **description** |
 | --- | --- | --- | --- |
-| .src | cell tuple | NA | 2x1 cell holding: name of method, 1. Used to retrieve bad segment data from EEG.CTAP.badsegev.< method > |
+| .src | cell tuple | NA | 2x1 cell holding: name of method, index of call to that method (always 1, this detect method does not 'stack'). Used to retrieve bad segment data from EEG.CTAP.badsegev.< method > |
 | .prc | double | NA | Bad segment percentage |
 
 
