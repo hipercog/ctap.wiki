@@ -4,6 +4,7 @@
 * [Introduction and installation](https://github.com/bwrc/ctap_dev/wiki)
 * [System overview](https://github.com/bwrc/ctap_dev/wiki/CTAP-system-overview)
 * [Usage examples](https://github.com/bwrc/ctap_dev/wiki/CTAP-usage)
+* [Quality Control usage](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks)
 * [Synthetic data generation](https://github.com/bwrc/ctap_dev/wiki/syndata-generation)
 
 # Configuration
