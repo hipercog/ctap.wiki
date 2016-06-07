@@ -66,11 +66,13 @@ out.detect_bad_comps = struct(...
 ...
 
 ## Configuration Validation
-The configuration struct and the parameter struct are checked, finalised and integrated by `cfg\_ctap\_functions()`. 
+The configuration struct and the parameter struct are checked, finalised and integrated by `cfg_ctap_functions()`. 
 
 This function adds and makes various required sub-directories, such as defined in the next section. It checks that required fields are present, e.g. the reference channel location, and the stepSets sub-fields. It adds the specified parameters to the `Cfg.ctap` field, creating fields for every stepSet function, including empty fields if no parameter was set. It checks the validity of parameter assignments, including where a function was called multiple times, ensuring that enough parameter 'rows' exist for the number of function calls.
 
-`CTAP\_pipeline\_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
+If only a single parameter row is specified but there are multiple calls to the function, then the same parameter is applied everywhere. A problem will only arise when there are _n_ multiple parameters, but there are not  _n_ calls to the function. In that case, no default assignment can be assumed and the pipe will not execute. 
+
+`CTAP_pipeline_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
 
 # Structure of the CTAP framework
 ![Concepts of CTAP](/images/CTAP_architecture_coggle.png)
