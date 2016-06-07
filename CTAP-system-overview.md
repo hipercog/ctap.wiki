@@ -48,6 +48,20 @@ FP.detect_bad_segments = struct('amplitudeTh', [-100, 100]); %in muV
 
 The file contains a function that takes in a path (`dataRoot`) and an identification string (`branchID`) and outputs general configurations (`Cfg`) as well as analysis function parameters (`FP`). The input `dataRoot` specifies a path where the all output of CTAP should be stored. The `branchID` string is used to separate analysis branches from each other. The `Cfg.` fields specified above are obligatory and should always be specified for CTAP to work. The function parameter struct `FP` contains function names as fields and parameter specifications below each function name.  Matching FP field names to CTAP functions are made using the function name i.e. each field `FP.<function name>` should have a counterpart `CTAP\_<function name>()` in the pipe specified. Tunable parameters are the variable input arguments of the `CTAP\_*()` function (see documentation in the functions themselves).
 
+For _expert users_, _n_ multiple parameters can be specified for a single function, which is then called _n_ times in the pipe. For example, `CTAP_detect_bad_comps()` might be required twice, once for blink detection and once for abnormal spectrum of the component. Passing a cell array creates the required multi-row struct, thus the relevant parameter specification is:
+```
+% Detect bad ICA components
+out.detect_bad_comps = struct('method', {'blink_template' 'abnormal_spectra'});
+```
+
+If additional parameters are required for each method, they may specified in a similar way, even if they do not apply to each method: the extra parameter is simply ignored during execution of the method it does not relate to. For example (here cmpSpcMethod specifies the method to compute the spectrum for 'abnormal_spectra', and so should be in the same cell array order as the method it goes to):
+```
+% Detect bad ICA components
+out.detect_bad_comps = struct(...
+    'method', {'blink_template' 'abnormal_spectra'},...
+    'cmpSpcMethod', {'' 'fft'});
+```
+
 ## Data specification
 ...
 
