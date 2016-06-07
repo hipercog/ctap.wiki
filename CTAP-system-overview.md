@@ -83,7 +83,3 @@ This function adds and makes various required sub-directories, such as defined i
 If only a single parameter row is specified but there are multiple calls to the function, then the same parameter is applied everywhere. A problem will only arise when there are _n_ multiple parameters, but there are not  _n_ calls to the function. In that case, no default assignment can be assumed and the pipe will not execute. 
 
 `CTAP_pipeline_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
-
-# Structure of the CTAP framework
-The figure below shows a conceptual map of the CTAP framework structure and functions.
-![Concepts of CTAP](/images/CTAP_architecture_coggle.png)
