@@ -79,4 +79,15 @@ This function adds and makes various required sub-directories, such as defined i
 
 If only a single parameter row is specified but there are multiple calls to the function, then the same parameter is applied everywhere. A problem will only arise when there are _n_ multiple parameters, but there are not  _n_ calls to the function. In that case, no default assignment can be assumed and the pipe will not execute. 
 
-`CTAP_pipeline_looper()` also runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
+
+# Pipeline execution
+`CTAP_pipeline_looper()` performs the main work of executing the pipeline functions on data and parameters defined. 
+
+`CTAP_pipeline_looper()` runs some checks to ensure that file loading locations are well-specified in the case that the user has requested the latter part of a pipe, e.g. steps 2+ from a pipe.
+
+`CTAP_pipeline_looper()` is also set to skip steps for which outputs already exist - i.e. if a pipe completed half the steps for a file and was then interrupted, the next run of `CTAP_pipeline_looper()` will not overwrite these previously saved files. Thus the user should explicitly set the parameter `overwrite` to true, if she wishes the steps to be run again. 
+
+`CTAP_pipeline_looper()` extracts the parameters relevant to the next function to be called. If there are multiple rows of parameters for the same function name, e.g. `CTAP_myfunc()`, `CTAP_pipeline_looper()` pops the top of this stack so that every time `CTAP_myfunc()` is called it gets a new set of parameters (at least insofar as the specified parameters are different).
+
+Every function in the pipe creates a record of its execution and parameters in the struct `EEG.CTAP.history`. Only functions following the template for `CTAP_*()` will do this independently. Those provided at the time of writing will collate the _exact_ set of parameters used in the function call, including defaults which are only known at the `ctapeeg_*()` level.
+If a function is called from the pipe without creating a history entry, `CTAP_pipeline_looper()` creates the entry itself, using the stepset id, function name, and extracted parameter arguments. This is a non-preferred way to create history entries because extracted parameter arguments miss any default parameters that might be specified lower in the stack.
