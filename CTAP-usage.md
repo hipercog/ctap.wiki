@@ -17,4 +17,8 @@ The core function for pipe processing is designed to use functions named `CTAP_*
 For _expert users_, ctapeeg functions can also be called from the pipe, but they don't use same interface so don't give back the `Cfg`. In fact, any function can be used, if it accepts the interface: `[i_EEG, i_Cfg_tmp] = stepSets(i). funH{k}(i_EEG, fun_varargs{:});`
 
 ## `detect` and `reject` functionality
+The figure below shows a schema of the operation of a simplified pipe for detection and rejection of bad channels. Data 'rejection' can, technically speaking, be either correction of artefacts, or simply deletion of the offending data. In this case only deletion is performed - interpolation of the bad files could be included at any point after rejection.
 
+![CTAP detect and reject pipe schema](/images/detect_reject_schema.pdf)
+
+Important to note is that most of these operations will run automatically due to the extensive defaults in CTAP. Nevertheless, for best results the most important place to pay attention is the precise method used for detection, and its parameters. Using `CTAP_peek_data()` to assess the amplitude histograms of the channels could help to set extreme value parameters, for example.
