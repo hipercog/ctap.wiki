@@ -1,6 +1,9 @@
 
 # Synthetic data generation
 
+[![Synthetic data generation flowchart](images/ctaptest_flowchart.png "Click to enlarge")](images/ctaptest_flowchart.png)
+***Figure 1. Flowchart of the synthetic data generation***
+
 ## Seed data
 ### BCI competition IV dataset 1
 We use the calibration data from dataset 1 as an example seed data for synthetic data generation. The dataset is described in full detail at the competition web page (http://bbci.de/competition/iv/desc_1.html).
