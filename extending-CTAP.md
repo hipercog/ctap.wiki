@@ -1,13 +1,15 @@
 # How to extend CTAP functionality
 
-This page describes how to write new `CTAP_*()`, `ctapeeg_*()` functions, or add functionality to existing functions. The user should of course refer to the provided templates and existing functions, but the most efficient way to proceed is probably to use the pipeline under varying settings to become familiar with the way it works.
+This page describes how to write new `CTAP_*()` and `ctapeeg_*()` functions, or add functionality to existing functions. The user should of course refer to the provided templates and existing functions, but the most efficient way to proceed is probably to use the pipeline under varying settings to become familiar with the way it works.
 
-## CTAP_*() functions
+## New `CTAP_*()` functions
+The template for new `CTAP_*()` functions is `CTAP_template_function()`, in the `/templates` directory. An abridged version is shown below, with only the most relevant lines of code for discussion. As we see the structure is very simple. Conceptually, a core function is defined, which may require some arguments. These arguments are defined in the Cfg struct by the user, and extracted in the first few lines. Here 
 ```
 function [EEG, Cfg] = CTAP_template_function(EEG, Cfg)
 
 %% create Arg and assign any defaults to be chosen at the CTAP_ level
-Arg = joinstruct(Arg, Cfg.ctap.template_function);%override with user params
+Arg = struct(); %set local defaults if required
+Arg = joinstruct(Arg, Cfg.ctap.template_function); %override with user params
 
 %% CORE Call the desired core function, deal with the output.
 [EEG, Arg, result] = default_core_function(EEG, Arg);
@@ -25,3 +27,12 @@ EEG.CTAP.history(end+1) = create_CTAP_history_entry(msg, mfilename, Arg);
 
 %% MISC Miscellaneous additional actions following core function success
 ```
+
+## Extending `CTAP_*()` functions
+
+
+
+## New `ctapeeg_*()` functions
+
+
+## Extending `ctapeeg_*()` functions
