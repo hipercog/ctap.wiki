@@ -1,9 +1,10 @@
 # How to extend CTAP functionality
 
 This page describes how to write new `CTAP_*()` and `ctapeeg_*()` functions, or add functionality to existing functions. The user should of course refer to the provided templates and existing functions, but the most efficient way to proceed is probably to use the pipeline under varying settings to become familiar with the way it works.
+The templates for new `CTAP_*()` and `ctapeeg_*()` functions are in the `/templates` directory. Abridged versions are shown below, with only the most relevant lines of code for discussion.
 
 ## New `CTAP_*()` functions
-The template for new `CTAP_*()` functions is `CTAP_template_function()`, in the `/templates` directory. An abridged version is shown below, with only the most relevant lines of code for discussion. As we see the structure is very simple. Conceptually, a core function is defined, which may require some arguments. These arguments are defined in the Cfg struct by the user, and extracted in the first few lines, overriding any locally-set defaults.
+As we see the `CTAP_template_function()` structure is very simple. Conceptually, a core function is defined, which may require some arguments. These arguments are defined in the Cfg struct by the user, and extracted in the first few lines, overriding any locally-set defaults.
 The core function should return the full list of arguments used which then updates the Cfg struct for reference. The outcome should be logged, and an entry made to the `EEG.CTAP.history` struct.
 ```
 function [EEG, Cfg] = CTAP_template_function(EEG, Cfg)
@@ -30,10 +31,39 @@ EEG.CTAP.history(end+1) = create_CTAP_history_entry(msg, mfilename, Arg);
 ```
 
 ## Extending `CTAP_*()` functions
+Unlike some `ctapeeg_*()` functions, `CTAP_*()` functions are not particularly designed to be extended. Each one has a specific purpose which is fulfilled in a singular way. If there are competing methodological options for the required functionality, they are usually presented as a switch statement in the associated `ctapeeg_*()` function. Having said that, there are a few exceptions:
 
+* `CTAP_extract_signal()` - strips out channels which are not EEG, which may be some peripheral biosignal e.g. electrocardiography (ECG). Files with the extracted signal are saved as `.edf`, except for electrodermal activity, EDA, which is saved as a `.mat` file for import to Ledalab toolbox. Users may wish to extend the functionality to save to their preferred format.
+* `CTAP_load_events()` - users could define their own entry in the switch statement for event-loading methods; although there is already an option to pass a function handle, provided because event loading is usually very specific to each experiment.
+* `CTAP_peek_data()` - this function provides a large number of statistical and visual info about the state of the EEG data. However users may find that they have other visuals they wish to create.
+* `CTAP_run_ica()` - this contains a switch statement for the possible methods of ICA: users may wish to add a method, such as [the `binica` method](http://sccn.ucsd.edu/wiki/Binica), which is currently not implemented because we prefer FastICA.
 
 
 ## New `ctapeeg_*()` functions
+The `ctapeeg_template_function()` structure is a little more complex
 
+```
+function [EEG, varargout] = ctapeeg_template_function(EEG, varargin)
+
+%% Unpack and store varargin
+% If desired, the default values can be changed here:
+Arg.param1 = '';
+Arg.param2 = [];
+% Arg fields are canonical, vargs data is canonical: intersect-join
+Arg = intersect_struct(Arg, varargin);
+
+%% CORE
+switch Arg.method
+case X
+    result = some_eeg_functionality(EEG, Arg);
+case Y
+    result = some_other_eeg_functionality(EEG, Arg);
+end
+
+%% OUTPUT
+varargout{1} = Arg;
+varargout{2} = result;
+```
 
 ## Extending `ctapeeg_*()` functions
+Many `ctapeeg_*()` functions are structured around providing a set of method options as a switch statement. This is how all the `ctapeeg_detect_bad_*()` functions work, also `ctapeeg_epoch_data()`, `ctapeeg_export()` (this switches on data type rather than method), `ctapeeg_load_data()` (this switches on file extension). An exception is  `ctapeeg_reject_data()`, which switches on the type of bad data provided, and and only the specified types are available. To specify a new type of bad data, the user would have to provide detection functions to create it, and rewrite both `ctapeeg_reject_data()` _and_ `CTAP_reject_data()`. This is not advised!
