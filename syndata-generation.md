@@ -33,3 +33,6 @@ Blink-type artifact represent ocular artifacts caused by eye-blinks. These have 
 
 ##### EMG
 EMG artifacts represent the myogenic contamination caused by the activation of muscles. In EEG this typically means a burst-like activity. User can specify the start time, amplitude, duration, location, radius and frequency range of the EMG burst. Location and radius are used to specify the origin and extent of the EMG contamination.
+
+##### Bad channel
+Bad channels are EEG channels where the variation has either been reduced to nearly a flatline (representing a broken electrode) or amplified to produce abnormally high amplitudes (representing a loose electrode). User can specify the channel and the scaling factor for the channel.
