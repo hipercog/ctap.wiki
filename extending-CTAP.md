@@ -40,8 +40,13 @@ Unlike some `ctapeeg_*()` functions, `CTAP_*()` functions are not particularly d
 
 
 ## New `ctapeeg_*()` functions
+The main idea of `ctapeeg_*()` functions is just to be independent of the `Cfg` and `EEG.CTAP` structures, hence why they appear in the directory `/src/generic`.
+
 The `ctapeeg_template_function()` structure is as follows. Local parameters can be set as usual, and the fields which are defined here are canonical for the function - in other words, here is defined the set of parameters that the user can specify in their configuration script, and this set will be the one reported in `EEG.CTAP.history` when the function is called by its parent `CTAP_*()` function. However the input from varargin will overwrite local values. 
-The core of many `ctapeeg_*()` functions is a switch statement which allows the function to act as a wrapper for multiple methods. On the other hand, `ctapeeg_*()` core can also just be a single functionality. The main idea of `ctapeeg_*()` functions is just to be independent of the `Cfg` and `EEG.CTAP` structures, hence why they appear in the directory `/src/generic`.
+The core of many `ctapeeg_*()` functions is a switch statement which allows the function to act as a wrapper for multiple methods. On the other hand, `ctapeeg_*()` core can also just be a single functionality.
+
+varargouts should be 1. the argument structure, 2. the results, if any. varargout is used as the interface because the calling functions may not use these outputs: the idea is that `CTAP_pipeline_looper()` is able to call a `ctapeeg_*()` function directly, although this may produce some slightly inferior results, such as for the `EEG.CTAP.history` entry for that call.
+
 ```
 function [EEG, varargout] = ctapeeg_template_function(EEG, varargin)
 
