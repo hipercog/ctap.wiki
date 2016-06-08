@@ -38,7 +38,7 @@ For _expert users_, ctapeeg functions can also be called from the pipe, but they
 ## `detect` and `reject` functionality
 The figure below shows a schema of the operation of a simplified pipe for detection and rejection of bad channels. Data 'rejection' can, technically speaking, be either correction of artefacts, or simply deletion of the offending data. In this case only deletion is performed - interpolation of the bad files could be included at any point after rejection.
 
-![CTAP detect and reject pipe schema|width=800px](images/detect_reject_schema.png)
+[![CTAP detect and reject pipe schema](images/detect_reject_schema.png "Click to enlarge")](images/detect_reject_schema.png)
 
 Important to note is that most of these operations will run automatically due to the extensive defaults in CTAP. Nevertheless, for best results the most important place to pay attention is the precise method used for detection, and its parameters. Using `CTAP_peek_data()` to assess the amplitude histograms of the channels could help to set extreme value parameters, for example. Also the user should pay close attention to the visualizations created by the detect and reject functions, which plot their output to the quality control directory. [See here for more on quality control.](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks)
 
