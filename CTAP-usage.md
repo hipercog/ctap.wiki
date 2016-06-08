@@ -5,11 +5,30 @@ Extensive documentation is available in the open access peer reviewed publicatio
 This paper contains a schematic of pipeline specification (Fig.2); numerous examples of advanced ways to use the pipe (Tab.1); and a description of key steps from the motivating example included in the repo.
 
 
-# Structure of the CTAP framework
+# Structure of CTAP
 The figure below shows an informal conceptual map of the CTAP framework structure and usage. This gives an indication of the structure of relationships between parts of CTAP.
 
 ![Concepts of CTAP](/images/CTAP_architecture_coggle.png)
 
+## CTAP output folder structure
+
+Start from the root directory ./ of the CTAP output. Notes on folder structure: 
+
+* the folders ./1_[NAME] to ./N_[NAME] represent the ‘stepSets’ of the CTAP pipe, and hold the EEG data saved after each stepSet. Data saved at each step can be loaded again for manual processing, if the user requires. Thus there is no exclusion between the automated approach of CTAP, and the manual approach advocated by e.g. EEGLAB
+
+* ./export can hold exported features (csv or SQL), or extracted non-EEG signals (e.g. EDA)
+
+* ./features can hold extracted features, e.g. band powers, in .mat files
+
+* ./logs holds log files and text files of results, e.g. rejected channels
+
+* ./quality_control contains figures describing preprocessing output, e.g. bad IC topoplots. Inside ./quality_control, the directory hierarchy is as follows:
+
+    * Functionality directories, e.g. CTAP_peek_data
+
+        * Preprocessing step directories (i.e. which set and step number a particular function was called, e.g. set4_fun2)
+
+        * Directories for each subject, containing figures from the function (if only one figure per subject, no per-subject directories are created)
 
 # Examples of how to use CTAP
 The core function for pipe processing is designed to use functions named `CTAP_*()`, as these are defined to have a fixed interface. They take two arguments: data (`EEG`) and configuration struct (`Cfg`); and they return the same after any operations.
