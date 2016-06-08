@@ -15,7 +15,7 @@ In short, the dataset is recorded from healthy subjects during motor imagery of 
 
 
 
-## Data generation process
+#### Data generation process
 Synthetic data can be generated based on seed data using `generate_synthetic_data()` which first converts the example dataset to EEGLAB-format and then passes it to `ctaptest`-functions. 
 
 The new base data is generated with an AR model using the original data and a target channel location file. Additionally, the user can also specify the order of the AR model. The process for generating synthetic data is as follows:
@@ -25,11 +25,11 @@ The new base data is generated with an AR model using the original data and a ta
 3. Generate synthetic data with the AR model
 4. Repeat for the next channel
 
-## Artifact injection
+##### Artifact injection
 Once new synthetic dataset has been generated artifacts can be added to the data. The three artifact types currently included in the ctaptest-module are *blinks*, *EMG* and *bad channels*.
 
-# Blinks
+##### Blinks
 Blink-type artifact represent ocular artifacts caused by eye-blinks. These have an impulse-like waveform, are more prominent on the frontal electrodes and gradually degrade towards the central and parietal regions. User can specify the start time, duration and amplitude of each blink.
 
-# EMG
+##### EMG
 EMG artifacts represent the myogenic contamination caused by the activation of muscles. In EEG this typically means a burst-like activity. User can specify the start time, amplitude, duration, location, radius and frequency range of the EMG burst. Location and radius are used to specify the origin and extent of the EMG contamination.
