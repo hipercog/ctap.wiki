@@ -8,7 +8,7 @@ This paper contains a schematic of pipeline specification (Fig.2); numerous exam
 # Structure of CTAP
 The figure below shows an informal conceptual map of the CTAP framework structure and usage. This gives an indication of the structure of relationships between parts of CTAP.
 
-![Concepts of CTAP](images/CTAP_architecture_coggle.png)
+[![Concepts of CTAP](images/CTAP_architecture_coggle.png "Click to enlarge")](images/CTAP_architecture_coggle.png)
 
 ## CTAP output folder structure
 
