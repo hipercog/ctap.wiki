@@ -1,2 +1,72 @@
 ## TODO update/refine content as more QC output is processed
 
+First, recall the folder structure [described here](https://github.com/bwrc/ctap_dev/wiki/CTAP-usage#ctap-output-folder-structure).
+
+
+1. How was it configured? Check the pipe, see what was done:
+
+    * check the EEG.CTAP.history structure from any EEG file by running:
+
+        `>>[msg, fun, args] = check_ctap_hist({eeg_file_abspath_and_name})`
+
+    * check the main log file(s) (there may be several if pipe was interrupted), at:
+
+        `./logs/runlog_YYYYMMDDTHHMMSS`
+
+2. Any bad dimensions? Sanity check, count the badness detected (thresholds below are arbitrary), by checking 
+
+    * `.logs/all_rejections.txt`
+
+        * Bad channels > 10%
+
+        * Bad segments > 10%
+
+        * Bad epochs > 10%
+
+        * Bad components > 20%
+
+3. If any dimensions were bad (or even if not), check plots of badness:
+
+    * bad channels 
+
+        `./quality_control/CTAP_reject_data/setX_funY/`
+
+    * bad segments 
+
+        `./quality_control/CTAP_detect_bad_segments/setX_funY/`
+
+    * bad epochs [*no output avilable*]
+
+    * bad components 
+
+        `./quality_control/CTAP_detect_bad_comps/setX_funY/`
+
+4. Any Improvement? Comparison checks, see figures for:
+
+    * Filtering:
+
+        `./quality_control/CTAP_filter_data/setX_funY/`
+
+    * Blinks:
+
+        `./quality_control/CTAP_reject_data/setX_funY/`
+
+    * Histograms, compare between two ‘peeks’ at beginning and end
+
+        `./quality_control/CTAP_peek_data/set[first]_funY/`
+
+        `./quality_control/CTAP_peek_data/set[last]_funY/`
+
+    * Raw data, compare between two ‘peeks’ at beginning and end
+
+        `./quality_control/CTAP_peek_data/set[first]_funY/`
+
+        `./quality_control/CTAP_peek_data/set[last]_funY/`
+
+5. Final data is good? Sanity check 2, see raw data for ICs:
+
+    `./quality_control/CTAP_peek_data/set[last]_funY/`
+
+6. Extra quality information can be calculated from statistics of the channels, e.g. search for outliers:
+
+    `./logs/peek_stats_log.txt`
