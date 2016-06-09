@@ -39,9 +39,11 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
     * bad components [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-components)
 
-        `./quality_control/CTAP_detect_bad_comps/setX_funY/` (check here for scalpmap contact sheets)
+        `./quality_control/CTAP_detect_bad_comps/setX_funY/`
+        (check here for scalpmap contact sheets)
 
-        `./quality_control/CTAP_reject_data/setX_funY-badcomps/` (check here for topoplot, ERSP, & spectra)
+        `./quality_control/CTAP_reject_data/setX_funY-badcomps/`
+        (check here for topoplot, ERSP, & spectra)
 
 4. Any Improvement? Comparison checks, see figures for:
 
