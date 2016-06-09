@@ -43,11 +43,11 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
 4. Any Improvement? Comparison checks, see figures for:
 
-    * Filtering [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#Filtering):
+    * Filtering [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#filtering):
 
         `./quality_control/CTAP_filter_data/setX_funY/`
 
-    * Blinks [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#Blink-detection):
+    * Blinks [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#blink-detection):
 
         `./quality_control/CTAP_reject_data/setX_funY/`
 
@@ -57,7 +57,7 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
         `./quality_control/CTAP_peek_data/set[last]_funY/`
 
-    * Raw data, compare between two ‘peeks’ at beginning and end [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#Raw-data-comparison):
+    * Raw data, compare between two ‘peeks’ at beginning and end [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#raw-data-comparison):
 
         `./quality_control/CTAP_peek_data/set[first]_funY/`
 
