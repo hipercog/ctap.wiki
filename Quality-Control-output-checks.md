@@ -97,3 +97,14 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
 [![Blink detection](images/QC_blinkERP.png "Click to enlarge")](images/QC_blinkERP.png)
 ***Figure 5. ERPs of blink contaminated data before and after cleaning by component removal.***
+
+
+## Raw data comparison
+
+If `CTAP_peek_data()` is called twice, before and after some artefact removal operations, then the output can be compared to assess the efficacy of the artefact removal operations. This is illustrated below in Figs 6 & 7.
+
+[![Early raw data](images/QC_1st_rawEEG_peek1_chs-1-30.png "Click to enlarge")](images/QC_1st_rawEEG_peek1_chs-1-30.png)
+***Figure 6. A 'peek' at raw data early in the pipeline.***
+
+[![Later raw data](images/QC_2nd_rawEEG_peek1_chs-1-30.png "Click to enlarge")](images/QC_2nd_rawEEG_peek1_chs-1-30.png)
+***Figure 7. A 'peek' at raw data after some artefact removal operations in the pipeline.***
