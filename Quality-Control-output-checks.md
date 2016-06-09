@@ -29,17 +29,19 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
     * bad channels [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-channels)
 
-        `./quality_control/CTAP_reject_data/setX_funY/`
+        `./quality_control/CTAP_reject_data/setX_funY-badchans/`
 
     * bad segments [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-segments)
 
-        `./quality_control/CTAP_detect_bad_segments/setX_funY/`
+        `./quality_control/CTAP_reject_data/setX_funY-badsegev/`
 
     * bad epochs [*no output available - COMING SOON*]
 
     * bad components [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-components)
 
-        `./quality_control/CTAP_detect_bad_comps/setX_funY/`
+        `./quality_control/CTAP_detect_bad_comps/setX_funY/` (check here for scalpmap contact sheets)
+
+        `./quality_control/CTAP_reject_data/setX_funY-badcomps/` (check here for topoplot, ERSP, & spectra)
 
 4. Any Improvement? Comparison checks, see figures for:
 
