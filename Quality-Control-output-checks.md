@@ -86,4 +86,14 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 ## Bad components
 
 [![Bad components](images/QC_badcomp.png "Click to enlarge")](images/QC_badcomp.png)
-***Figure 1. A component selected by the blink detection algorithm (detailed in the CTAP publication).***
+***Figure 3. A component selected by the blink detection algorithm (detailed in the CTAP publication).***
+
+## Filtering
+
+[![Filtering](images/QC_filtering.png "Click to enlarge")](images/QC_filtering.png)
+***Figure 4. Spectra of the data before and after filtering.***
+
+## Blink detection
+
+[![Blink detection](images/QC_blinkERP.png "Click to enlarge")](images/QC_blinkERP.png)
+***Figure 5. ERPs of blink contaminated data before and after cleaning by component removal.***
