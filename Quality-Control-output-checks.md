@@ -27,37 +27,37 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
 3. If any dimensions were bad (or even if not), check plots of badness:
 
-    * bad channels 
+    * bad channels [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-channels)
 
         `./quality_control/CTAP_reject_data/setX_funY/`
 
-    * bad segments 
+    * bad segments [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-segments)
 
         `./quality_control/CTAP_detect_bad_segments/setX_funY/`
 
-    * bad epochs [*no output avilable*]
+    * bad epochs [*no output available - COMING SOON*]
 
-    * bad components 
+    * bad components [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-components)
 
         `./quality_control/CTAP_detect_bad_comps/setX_funY/`
 
 4. Any Improvement? Comparison checks, see figures for:
 
-    * Filtering:
+    * Filtering [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#Filtering):
 
         `./quality_control/CTAP_filter_data/setX_funY/`
 
-    * Blinks:
+    * Blinks [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#Blink-detection):
 
         `./quality_control/CTAP_reject_data/setX_funY/`
 
-    * Histograms, compare between two ‘peeks’ at beginning and end
+    * Histograms, compare between two ‘peeks’ at beginning and end [*EXAMPLE COMING SOON*]
 
         `./quality_control/CTAP_peek_data/set[first]_funY/`
 
         `./quality_control/CTAP_peek_data/set[last]_funY/`
 
-    * Raw data, compare between two ‘peeks’ at beginning and end
+    * Raw data, compare between two ‘peeks’ at beginning and end [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#Raw-data-comparison):
 
         `./quality_control/CTAP_peek_data/set[first]_funY/`
 
