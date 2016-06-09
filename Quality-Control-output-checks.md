@@ -1,4 +1,4 @@
-## TODO update/refine content as more QC output is processed
+# Structure of QC output
 
 First, recall the folder structure [described here](https://github.com/bwrc/ctap_dev/wiki/CTAP-usage#ctap-output-folder-structure).
 
@@ -70,3 +70,6 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 6. Extra quality information can be calculated from statistics of the channels, e.g. search for outliers:
 
     `./logs/peek_stats_log.txt`
+
+# Examples of QC output
+
