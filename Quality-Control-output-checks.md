@@ -73,3 +73,17 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
 # Examples of QC output
 
+## Bad channels
+
+[![Bad channels](images/QC_badchans.png "Click to enlarge")](images/QC_badchans.png)
+***Figure 1. A clearly dead channel (low variance) is highlighted.***
+
+## Bad segments
+
+[![Bad segments](images/QC_badseg.png "Click to enlarge")](images/QC_badseg.png)
+***Figure 2. A segment with major high-frequency noise is highlighted.***
+
+## Bad components
+
+[![Bad components](images/QC_badcomp.png "Click to enlarge")](images/QC_badcomp.png)
+***Figure 1. A component selected by the blink detection algorithm (detailed in the CTAP publication).***
