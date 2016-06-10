@@ -1,5 +1,3 @@
-Welcome to the ctap wiki!
-=======
 # Computational Testing for Automated Preprocessing (CTAP)
 
 ## What is CTAP? ##
