@@ -1,6 +1,6 @@
 # Structure of QC output
 
-First, recall the folder structure [described here](https://github.com/bwrc/ctap/wiki/CTAP-usage#ctap-output-folder-structure).
+First, recall the folder structure [described here](https://github.com/bwrc/ctap_dev/wiki/CTAP-usage#ctap-output-folder-structure).
 
 
 1. How was it configured? Check the pipe, see what was done:
@@ -27,17 +27,17 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
 3. If any dimensions were bad (or even if not), check plots of badness:
 
-    * bad channels [(see example below)](https://github.com/bwrc/ctap/wiki/Quality-Control-output-checks#bad-channels)
+    * bad channels [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-channels)
 
         `./quality_control/CTAP_reject_data/setX_funY-badchans/`
 
-    * bad segments [(see example below)](https://github.com/bwrc/ctap/wiki/Quality-Control-output-checks#bad-segments)
+    * bad segments [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-segments)
 
         `./quality_control/CTAP_reject_data/setX_funY-badsegev/`
 
     * bad epochs [*no output available - COMING SOON*]
 
-    * bad components, check a. for scalpmap contact sheets for a given method, b. for topoplot, ERSP, & spectra [(see example below)](https://github.com/bwrc/ctap/wiki/Quality-Control-output-checks#bad-components)
+    * bad components, check a. for scalpmap contact sheets for a given method, b. for topoplot, ERSP, & spectra [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#bad-components)
 
         a. `./quality_control/CTAP_detect_bad_comps/setX_funY/`
 
@@ -45,11 +45,11 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
 4. Any Improvement? Comparison checks, see figures for:
 
-    * Filtering [(see example below)](https://github.com/bwrc/ctap/wiki/Quality-Control-output-checks#filtering):
+    * Filtering [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#filtering):
 
         `./quality_control/CTAP_filter_data/setX_funY/`
 
-    * Blinks [(see example below)](https://github.com/bwrc/ctap/wiki/Quality-Control-output-checks#blink-detection):
+    * Blinks [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#blink-detection):
 
         `./quality_control/CTAP_reject_data/setX_funY/`
 
@@ -59,7 +59,7 @@ First, recall the folder structure [described here](https://github.com/bwrc/ctap
 
         `./quality_control/CTAP_peek_data/set[last]_funY/`
 
-    * Raw data, compare between two ‘peeks’ at beginning and end [(see example below)](https://github.com/bwrc/ctap/wiki/Quality-Control-output-checks#raw-data-comparison):
+    * Raw data, compare between two ‘peeks’ at beginning and end [(see example below)](https://github.com/bwrc/ctap_dev/wiki/Quality-Control-output-checks#raw-data-comparison):
 
         `./quality_control/CTAP_peek_data/set[first]_funY/`
 

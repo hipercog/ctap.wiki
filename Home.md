@@ -16,18 +16,26 @@ Clone the GitHub repository to your machine using
 
     git clone https://github.com/bwrc/ctap.git <dest dir>
 
-Add the whole directory to your Matlab path. You also need to have EEGLAB added to your Matlab path.
+Add the whole directory to your Matlab path.
+
+You also need to have EEGLAB added to your Matlab path. CTAP has been tested
+against the latest version of EEGLAB found in:
+<https://sccn.ucsd.edu/wiki/How_to_download_EEGLAB>
+CTAP developers recommend to test against this EEGLAB 'development head' by maintaining a local copy of the EEGLAB repository. This helps to ensure reported bugs are possible to replicate.
+
 
 ## Getting started ##
-A minimalistic working example can be found in
+A small working example with synthetic data can be found under:
 
-    <dest dir>/ctap/templates/minimalistic_example/
+    <dest dir>/ctap/templates/manuscript_example/
 
-Copy the `cfg_minimal.m` and `pipebatch_minimal.m` files and use them as a starting point for your own pipe.
+The example is run by running the script `runctap_manu.m`. After the initial run, you should set  the synthetic data creation flag to `false` in order to skip data creation on subsequent runs. The analysis pipe used in this example is defined in `cfg_manu.m`.
 
-More examples are available under `<dest dir>/ctap/templates/`.
+There is also an edited version of the manuscript pipe that implements branching of the analysis. It can be found under:
 
-The easiest way to use CTAP is by using the two template files provided: cfg\_gettingstarted.m and pipebatch\_gettingstarted.m. The cfg\_gettingstarted.m file shows how to properly create the Cfg struct needed by CTAP. The pipebatch\_gettingstarted.m shows how to specify an analysis pipe and how to execute it. For this simplistic case the measurement configuration file is automatically generated based on a directory with EEG files.
+    <dest dir>/ctap/templates/branching_example/
+
+This example starts with `runctap_manu_branch.m` with the pipe defined in the `cfg_*.m` files residing in the same directory.  
 
 ## Terminology
 **CTAP**: this software package / repository
@@ -124,4 +132,3 @@ Why like this:
 * setting the analysis workflow by manipulating input and output file locations separately for each step can be very frustrating (depending on the implementation)
 
 * the analysis workflow usually changes constantly as new things come up so reconfiguring should be easy
-
