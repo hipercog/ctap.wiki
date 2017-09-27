@@ -2,9 +2,11 @@
 
 Extracted features are stored using a custom data structure. The structure consists of Matlab structs residing in a mat file. Such a file contains following structs:
 
-INFO -- metadata related to the whole measurement
-SEGMENT -- metadata related to calculation segments
-DataStruct#1 -- Feature data for all channels and calculation segments
+* INFO -- metadata related to the w hole measurement
+
+* SEGMENT -- metadata related to calculation segments
+
+* DataStruct#1 -- Feature data for all channels and calculation segments
 
 There can be several DataStruct structures.
 
